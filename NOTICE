@@ -1,0 +1,12 @@
+SmolLM2 inference snap
+Copyright 2026 Canonical Ltd.
+
+This snap packaging is licensed under the GNU General Public License v3.0 (see LICENSE).
+
+This snap redistributes the following third-party components:
+
+* SmolLM2 model weights by Hugging Face (HuggingFaceTB), licensed under Apache 2.0.
+  GGUF conversion: https://huggingface.co/unsloth/SmolLM2-135M-Instruct-GGUF
+  OpenVINO conversion: https://huggingface.co/AIFunOver/SmolLM2-360M-Instruct-openvino-8bit
+* llama.cpp (MIT): https://github.com/ggml-org/llama.cpp
+* OpenVINO Model Server (Apache 2.0): https://github.com/openvinotoolkit/model_server

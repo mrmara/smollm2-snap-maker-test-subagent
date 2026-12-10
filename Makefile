@@ -1,14 +1,12 @@
 SHELL := /bin/bash
 
-.PHONY: all help init build install upload smoke-test install-deps init-submodules download-models
-
 # Always run `hf` via pipx to avoid relying on local `hf` installations.
 hf := pipx run --spec "huggingface_hub[cli]" hf
 
-# TODO: Replace with snap name
-SNAP_NAME ?= gemma4 
-
+SNAP_NAME ?= smollm2
 ENGINE ?= cpu
+
+.PHONY: help all init init-submodules install-deps download-models download-model-135m download-model-360m-ov build install upload smoke-test
 
 all: help
 
@@ -57,10 +55,21 @@ init-submodules:
 		git submodule update --init; \
 	fi
 
-# TODO: Update to match the expected model(s):
-download-models: download-model-E4B-Q4_K_M
+download-models: download-model-135m download-model-360m-ov
+	
+download-model-135m:
+	@echo "Downloading SmolLM2-135M-Instruct-GGUF model weights..."
+	$(hf) download unsloth/SmolLM2-135M-Instruct-GGUF \
+		SmolLM2-135M-Instruct-Q4_K_M.gguf \
+		--revision 9e6855bc4be717fca1ef21360a1db4b29d5c559a \
+		--local-dir model-weights/smollm2-135m-q4-k-m-gguf/
+	rm -rf model-weights/smollm2-135m-q4-k-m-gguf/.cache
 
-# TODO: Update to match the model. Add one target per model.
-download-model-E4B-Q4_K_M:
-	$(hf) download unsloth/gemma-4-E4B-it-GGUF gemma-4-E4B-it-Q4_K_M.gguf \
-		--local-dir model-weights/model-e4b-q4-k-m-gguf/
+download-model-360m-ov:
+	@echo "Downloading SmolLM2-360M-Instruct OpenVINO INT8 model weights..."
+	$(hf) download AIFunOver/SmolLM2-360M-Instruct-openvino-8bit \
+		--revision 4d5c9cbb82354e2f0929283ac5fa187761f43332 \
+		--local-dir model-weights/smollm2-360m-int8-ov/
+	rm -rf model-weights/smollm2-360m-int8-ov/.cache
+	@echo "OVMS writes graph.pbtxt at runtime; pointing it to /tmp because component files are read-only..."
+	ln -sf /tmp/smollm2-360m-int8-ov-graph.pbtxt model-weights/smollm2-360m-int8-ov/graph.pbtxt

@@ -1,0 +1,16 @@
+name: intel-gpu
+summary: Optimized for Intel GPUs using OpenVINO
+description: OpenVINO Model Server inference on Intel GPUs
+vendor: Canonical Ltd
+devices:
+  allof:
+    - type: cpu
+      architecture: amd64
+    - type: gpu
+      vendor-id: "0x8086"
+      vram: 1G
+runtime: openvino-model-server
+model:
+  default: 360m-int8-ov
+  options:
+    - 360m-int8-ov

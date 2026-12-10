@@ -1,0 +1,11 @@
+name: 360m-int8-ov
+description: SmolLM2 instruct model in OpenVINO IR format
+model-card-url: https://huggingface.co/AIFunOver/SmolLM2-360M-Instruct-openvino-8bit
+quantization: INT8
+disk-size: 354M
+capabilities:
+  - text
+components:
+  - model-360m-int8-ov
+environment:
+  - MODEL_PATH=$SNAP_COMPONENTS/model-360m-int8-ov

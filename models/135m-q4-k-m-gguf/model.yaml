@@ -1,0 +1,11 @@
+name: 135m-q4-k-m-gguf
+description: SmolLM2 instruct model in GGUF format for llama.cpp
+model-card-url: https://huggingface.co/unsloth/SmolLM2-135M-Instruct-GGUF
+quantization: Q4_K_M
+disk-size: 101M
+capabilities:
+  - text
+components:
+  - model-135m-q4-k-m-gguf
+environment:
+  - MODEL_FILE=$SNAP_COMPONENTS/model-135m-q4-k-m-gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf
